@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: springcloudvault/dev
+
+  config:
+    import: vault://
+
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: APPROLE
+      app-role:
+        role-id: 131484bc-d1e0-526f-2872-22bd2f27a0f1 # ${VAULT_ROLE_ID}
+        secret-id: 3dd10775-938f-6e68-2399-2cccf35efef9 # ${VAULT_SECRET_ID}
+      kv:
+        enabled: true
+        backend: secret
+        #version: 2
+        default-context: ${spring.application.name}
+      fail-fast: true
